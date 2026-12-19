@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>United Nations Security Operations Institute</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Custom gold-embossed institutional theme tokens and bevels */
+    :root {
+      --obsidian-deep: #070605;
+      --obsidian-panel: #100d09;
+      --obsidian-elevated: #18130d;
+      --gold-light: #fff0b8;
+      --gold-bright: #e5be5a;
+      --gold-mid: #b88a28;
+      --gold-dark: #6b4c10;
+      --gold-shadow: #2b1d04;
+      --parchment: #e7dcc2;
+      --parchment-muted: #b0a284;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--obsidian-deep);
+      color: var(--parchment);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(229, 190, 90, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 12% 35%, rgba(184, 138, 40, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 70%, rgba(184, 138, 40, 0.07) 0%, transparent 42%),
+        linear-gradient(180deg, #090705 0%, #060504 55%, #0a0805 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', serif;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Metallic gold text gradient */
+    .gold-text {
+      background: linear-gradient(135deg, #fff3c4 0%, #e5be5a 28%, #b88a28 55%, #f5d67b 78%, #8f6617 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.9));
+    }
+
+    /* Embossed surface panels */
+    .gold-embossed-panel {
+      background: linear-gradient(155deg, rgba(35, 27, 15, 0.92) 0%, rgba(15, 12, 8, 0.96) 52%, rgba(9, 7, 5, 0.98) 100%);
+      border: 1px solid rgba(229, 190, 90, 0.36);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 240, 184, 0.25),
+        inset 0 -1px 0 rgba(43, 29, 4, 0.9),
+        0 14px 36px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(0, 0, 0, 0.85);
+    }
+
+    .gold-card {
+      background: linear-gradient(160deg, rgba(28, 22, 13, 0.9) 0%, rgba(13, 10, 7, 0.96) 100%);
+      border: 1px solid rgba(184, 138, 40, 0.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 240, 184, 0.14),
+        0 8px 24px rgba(0, 0, 0, 0.55);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .gold-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 214, 123, 0.72);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 240, 184, 0.32),
+        0 14px 30px rgba(0, 0, 0, 0.75),
+        0 0 18px rgba(229, 190, 90, 0.14);
+    }
+
+    /* Raised Locked Console Tab */
+    .locked-console-tab {
+      position: relative;
+      background: linear-gradient(180deg, #ffe89e 0%, #d4a438 22%, #9a6e18 68%, #5e3f07 100%);
+      color: #160f03;
+      border: 1px solid #fff0b8;
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 4px rgba(43, 29, 4, 0.85),
+        0 6px 0 #472f05,
+        0 12px 24px rgba(0, 0, 0, 0.75),
+        0 0 22px rgba(229, 190, 90, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .locked-console-tab:hover {
+      filter: brightness(1.07);
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 2px rgba(255, 255, 255, 0.8),
+        inset 0 -2px 4px rgba(43, 29, 4, 0.85),
+        0 8px 0 #472f05,
+        0 16px 28px rgba(0, 0, 0, 0.82),
+        0 0 30px rgba(255, 232, 158, 0.48);
+    }
+
+    .locked-console-tab:active {
+      transform: translateY(4px);
+      box-shadow:
+        inset 0 2px 4px rgba(43, 29, 4, 0.8),
+        0 2px 0 #472f05,
+        0 5px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Research Tab styling */
+    .research-tab {
+      background: linear-gradient(180deg, rgba(34, 26, 15, 0.9) 0%, rgba(14, 11, 7, 0.96) 100%);
+      border: 1px solid rgba(184, 138, 40, 0.35);
+      color: #d6c59e;
+      box-shadow: inset 0 1px 0 rgba(255, 240, 184, 0.12);
+      transition: all 0.2s ease;
+    }
+
+    .research-tab:hover {
+      border-color: rgba(229, 190, 90, 0.72);
+      color: #fff0b8;
+    }
+
+    .research-tab.active {
+      background: linear-gradient(180deg, rgba(184, 138, 40, 0.34) 0%, rgba(56, 39, 10, 0.92) 100%);
+      border-color: #f5d67b;
+      color: #fff3c4;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 243, 196, 0.45),
+        0 0 18px rgba(229, 190, 90, 0.22);
+    }
+
+    /* Subtle engraved divider */
+    .gold-rule {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(184, 138, 40, 0.4) 20%, rgba(255, 240, 184, 0.85) 50%, rgba(184, 138, 40, 0.4) 80%, transparent 100%);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0805;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #b88a28, #5e3f07);
+      border-radius: 9999px;
+      border: 2px solid #0a0805;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-100">
+  <!-- Top Institutional Classification Strip -->
+  <div class="w-full border-b border-amber-500/30 bg-black/80 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs tracking-[0.22em] uppercase text-amber-200/80">
+      <span class="font-display">Institutional Registry &bull; Whitefield</span>
+      <span class="text-amber-400/90 font-medium">Gold Embossed Research Archive</span>
+      <span class="font-display">90+ Periodicals &amp; Doctrines</span>
+    </div>
+  </div>
+
+  <!-- Main Header & Eagle Emblem -->
+  <header class="relative pt-8 pb-6 sm:pt-12 sm:pb-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="gold-embossed-panel rounded-2xl p-6 sm:p-10 relative overflow-hidden">
+        <!-- Corner filigree accents -->
+        <div class="pointer-events-none absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-300/50 rounded-tl-lg"></div>
+        <div class="pointer-events-none absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-amber-300/50 rounded-tr-lg"></div>
+        <div class="pointer-events-none absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-amber-300/50 rounded-bl-lg"></div>
+        <div class="pointer-events-none absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-300/50 rounded-br-lg"></div>
+
+        <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-10">
+          <!-- Circular Gold-Embossed Eagle Emblem (Wings Open, Rifle & Open Book) -->
+          <div class="shrink-0 flex flex-col items-center">
+            <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-2 bg-gradient-to-br from-amber-200 via-amber-500 to-amber-900 shadow-[0_0_40px_rgba(229,190,90,0.28)]">
+              <div class="w-full h-full rounded-full bg-[#0c0905] border-2 border-amber-300/70 flex items-center justify-center overflow-hidden relative">
+                <!-- Optional generated logo slot with SVG fallback -->
+                <svg id="eagle-emblem-svg" viewBox="0 0 240 240" class="w-full h-full" role="img" aria-label="United Nations Security Operations Institute Eagle Emblem">
+                  <defs>
+                    <radialGradient id="sealBg" cx="50%" cy="45%" r="55%">
+                      <stop offset="0%" stop-color="#2a1f0d" />
+                      <stop offset="70%" stop-color="#110d07" />
+                      <stop offset="100%" stop-color="#070503" />
+                    </radialGradient>
+                    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff3c4" />
+                      <stop offset="32%" stop-color="#e5be5a" />
+                      <stop offset="65%" stop-color="#b88a28" />
+                      <stop offset="100%" stop-color="#7c5611" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="120" cy="120" r="115" fill="url(#sealBg)" stroke="url(#goldGrad)" stroke-width="3" />
+                  <circle cx="120" cy="120" r="103" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.85" />
+
+                  <!-- Outer curved emblem text -->
+                  <path id="topArc" d="M 28,120 A 92,92 0 1,1 212,120" fill="none" />
+                  <path id="bottomArc" d="M 206,132 A 88,88 0 0,1 34,132" fill="none" />
+                  <text fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="9.2" font-weight="700" letter-spacing="2.1">
+                    <textPath href="#topArc" startOffset="50%" text-anchor="middle">UNITED NATIONS SECURITY</textPath>
+                  </text>
+                  <text fill="url(#goldGrad)" font-family="Cinzel, serif" font-size="8.6" font-weight="700" letter-spacing="2.2">
+                    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">OPERATIONS INSTITUTE</textPath>
+                  </text>
+
+                  <!-- Open Wings Eagle Silhouette -->
+                  <g fill="url(#goldGrad)" stroke="#3d2906" stroke-width="0.7">
+                    <!-- Left Wing -->
+                    <path d="M114,96 C88,72 52,66 24,84 C44,88 55,95 62,102 C42,100 32,104 26,112 C48,111 63,115 74,122 C56,123 46,128 42,135 C65,131 86,127 106,116 Z" />
+                    <!-- Right Wing -->
+                    <path d="M126,96 C152,72 188,66 216,84 C196,88 185,95 178,102 C198,100 208,104 214,112 C192,111 177,115 166,122 C184,123 194,128 198,135 C175,131 154,127 134,116 Z" />
+                    <!-- Body & Tail -->
+                    <path d="M108,92 L132,92 L128,136 L136,158 L120,150 L104,158 L112,136 Z" />
+                    <!-- Head & Beak -->
+                    <circle cx="120" cy="79" r="11" />
+                    <path d="M114,77 L104,83 L115,86 Z" fill="#fff0b8" />
+                    <!-- Talons -->
+                    <path d="M108,146 L94,162 M112,148 L101,165" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" />
+                    <path d="M132,146 L146,162 M128,148 L139,165" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Left Talon: Rifle -->
+                  <g transform="translate(56, 158) rotate(-26)" fill="url(#goldGrad)" stroke="#2b1d04" stroke-width="0.6">
+                    <rect x="0" y="4" width="44" height="3.2" rx="1" />
+                    <rect x="12" y="2.5" width="16" height="6" rx="1" />
+                    <path d="M2,4 L-8,10 L-4,12 L8,7 Z" />
+                    <line x1="36" y1="4" x2="36" y2="1" stroke="#fff0b8" stroke-width="1.2" />
+                  </g>
+
+                  <!-- Right Talon: Open Book -->
+                  <g transform="translate(154, 157) rotate(22)" fill="url(#goldGrad)" stroke="#2b1d04" stroke-width="0.6">
+                    <path d="M0,4 C7,0 14,1 18,4 C22,1 29,0 36,4 L36,16 C29,12 22,13 18,16 C14,13 7,12 0,16 Z" />
+                    <line x1="18" y1="4" x2="18" y2="16" stroke="#2b1d04" stroke-width="1.2" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <span class="mt-3 text-[11px] font-display tracking-[0.24em] uppercase text-amber-300/90">Official Seal</span>
+          </div>
+
+          <!-- Title, Leadership & Locked Console Entry -->
+          <div class="flex-1 text-center lg:text-left">
+            <p class="text-xs font-display tracking-[0.3em] uppercase text-amber-400/90 mb-2">
+              Strategic Doctrine &bull; Operational Research &bull; Periodicals
+            </p>
+            <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-wide gold-text leading-tight">
+              United Nations Security Operations Institute
+            </h1>
+            <p class="font-editorial text-lg sm:text-xl text-amber-100/85 mt-3 max-w-3xl leading-relaxed">
+              An embossed institutional archive dedicated to comparative warfare, tactical command, statutory enforcement, transnational interdiction, human and child protection warfare, and counter-terrorism doctrine.
+            </p>
+
+            <!-- Leadership & Whitefield Address Block -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-6 text-left">
+              <div class="rounded-xl bg-black/55 border border-amber-500/35 px-4 py-3">
+                <div class="text-[10px] font-display uppercase tracking-[0.22em] text-amber-400/80">Director</div>
+                <div class="text-sm sm:text-base font-semibold text-amber-100 mt-0.5">Charles Newton, CAS, CMAS</div>
+              </div>
+              <div class="rounded-xl bg-black/55 border border-amber-500/35 px-4 py-3">
+                <div class="text-[10px] font-display uppercase tracking-[0.22em] text-amber-400/80">Vice President</div>
+                <div class="text-sm sm:text-base font-semibold text-amber-100 mt-0.5">Anthony D&apos;Souza</div>
+              </div>
+              <div class="rounded-xl bg-black/55 border border-amber-500/35 px-4 py-3">
+                <div class="text-[10px] font-display uppercase tracking-[0.22em] text-amber-400/80">Address</div>
+                <div class="text-sm sm:text-base font-semibold text-amber-100 mt-0.5">Whitefield</div>
+              </div>
+            </div>
+
+            <!-- Raised Locked Console Gate -->
+            <div class="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 justify-center lg:justify-start">
+              <button
+                id="open-locked-console-btn"
+                type="button"
+                onclick="switchToConsole()"
+                class="locked-console-tab rounded-xl px-7 py-3.5 font-display text-sm sm:text-base font-bold tracking-[0.18em] uppercase inline-flex items-center justify-center gap-2.5 cursor-pointer"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+                </svg>
+                <span>Locked Console</span>
+              </button>
+              <div class="text-xs sm:text-sm text-amber-200/85 flex items-center justify-center gap-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_#e5be5a]"></span>
+                <span class="font-medium tracking-wide">Only authorized users can enter.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
+    <!-- Board of Directors Bar -->
+    <section aria-label="Board of Directors" class="gold-embossed-panel rounded-2xl p-5 sm:p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="font-display text-sm sm:text-base font-bold tracking-[0.22em] uppercase gold-text">
+            Board of Directors
+          </h2>
+          <p class="text-xs text-amber-200/70 mt-0.5">Seven-Member Governing Directorate &bull; Whitefield Headquarters</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="view-archive-btn"
+            type="button"
+            onclick="switchToArchive()"
+            class="px-4 py-2 rounded-lg text-xs font-display tracking-[0.16em] uppercase border border-amber-400/60 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition cursor-pointer"
+          >
+            Research Archive
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2.5 text-center">
+        <div class="rounded-lg bg-black/50 border border-amber-500/25 px-3 py-2.5 text-xs font-medium text-amber-100">Robert Vance</div>
+        <div class="rounded-lg bg-black/50 border border-amber-500/25 px-3 py-2.5 text-xs font-medium text-amber-100">Margaret Sullivan</div>
+        <div class="rounded-lg bg-black/50 border border-amber-500/25 px-3 py-2.5 text-xs font-medium text-amber-100">Kenneth Brooks</div>
+        <div class="rounded-lg bg-black/50 border border-amber-500/25 px-3 py-2.5 text-xs font-medium text-amber-100">Patricia Alvarez</div>
+        <div class="rounded-lg bg-black/50 border border-amber-500/25 px-3 py-2.5 text-xs font-medium text-amber-100">Richard Callahan</div>
+        <div class="rounded-lg bg-black/50 border border-amber-500/25 px-3 py-2.5 text-xs font-medium text-amber-100">Diane Whitaker</div>
+        <div class="rounded-lg bg-black/50 border border-amber-500/25 px-3 py-2.5 text-xs font-medium text-amber-100 col-span-2 sm:col-span-1">Thomas Henderson</div>
+      </div>
+    </section>
+
+    <!-- LOCKED CONSOLE VIEW (Hidden by default) -->
+    <section id="locked-console-view" class="hidden gold-embossed-panel rounded-2xl p-6 sm:p-10 max-w-2xl mx-auto">
+      <div class="flex items-center justify-between border-b border-amber-500/30 pb-4 mb-6">
+        <div>
+          <p class="text-[11px] font-display tracking-[0.25em] uppercase text-amber-400">Restricted Gate</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold gold-text mt-1">Locked Console</h2>
+        </div>
+        <button
+          type="button"
+          onclick="switchToArchive()"
+          class="px-4 py-2 rounded-lg text-xs font-display tracking-[0.15em] uppercase border border-amber-400/50 text-amber-200 hover:bg-amber-500/15 transition cursor-pointer"
+        >
+          Return to Institute
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-amber-500/10 border border-amber-400/40 px-4 py-3 text-xs sm:text-sm text-amber-100 mb-6 flex items-center gap-3">
+        <span class="font-display uppercase tracking-widest text-amber-300 font-bold shrink-0">Notice:</span>
+        <span>Only authorized users can enter. Authentication credentials are verified against the Whitefield security registry.</span>
+      </div>
+
+      <form id="console-login-form" onsubmit="handleConsoleLogin(event)" class="space-y-5">
+        <div>
+          <label for="operator-id" class="block text-xs font-display tracking-[0.2em] uppercase text-amber-300 mb-2">
+            Username / Operator ID
+          </label>
+          <input
+            id="operator-id"
+            type="text"
+            required
+            placeholder="e.g. WFD-OP-0419"
+            class="w-full rounded-xl bg-black/70 border border-amber-500/40 px-4 py-3 text-sm text-amber-100 placeholder-amber-200/35 focus:outline-none focus:border-amber-300"
+          />
+        </div>
+
+        <div>
+          <label for="operator-password" class="block text-xs font-display tracking-[0.2em] uppercase text-amber-300 mb-2">
+            Password
+          </label>
+          <input
+            id="operator-password"
+            type="password"
+            required
+            placeholder="Enter institutional passphrase"
+            class="w-full rounded-xl bg-black/70 border border-amber-500/40 px-4 py-3 text-sm text-amber-100 placeholder-amber-200/35 focus:outline-none focus:border-amber-300"
+          />
+        </div>
+
+        <div>
+          <label for="clearance-level" class="block text-xs font-display tracking-[0.2em] uppercase text-amber-300 mb-2">
+            Security Clearance Indicator
+          </label>
+          <select
+            id="clearance-level"
+            class="w-full rounded-xl bg-black/70 border border-amber-500/40 px-4 py-3 text-sm text-amber-100 focus:outline-none focus:border-amber-300"
+          >
+            <option value="GOLD-IV // DIRECTORATE">GOLD-IV // Directorate Command</option>
+            <option value="GOLD-III // OPERATIONAL">GOLD-III // Operational Analysis</option>
+            <option value="GOLD-II // INTERDICTION">GOLD-II // Interdiction Liaison</option>
+            <option value="GOLD-I // ARCHIVAL">GOLD-I // Archival Review</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          class="locked-console-tab w-full rounded-xl py-3.5 font-display text-sm font-bold tracking-[0.22em] uppercase cursor-pointer"
+        >
+          Authenticate &amp; Unlock Console
+        </button>
+      </form>
+
+      <div id="console-auth-feedback" class="hidden mt-6 rounded-xl border px-4 py-4 text-sm"></div>
+    </section>
+
+    <!-- PUBLIC RESEARCH ARCHIVE VIEW -->
+    <section id="archive-view" class="space-y-6">
+      <!-- 6 Research Tabs -->
+      <div class="gold-embossed-panel rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-base sm:text-lg font-bold tracking-[0.2em] uppercase gold-text">
+              Research Divisions &amp; Periodicals
+            </h2>
+            <p class="text-xs text-amber-200/70">Select a division below to inspect 15+ extensive doctrinal subsections per tab.</p>
+          </div>
+          <div class="text-xs font-display tracking-[0.18em] uppercase text-amber-300/90" id="active-tab-counter">
+            15 Subsections Loaded
+          </div>
+        </div>
+
+        <div id="tabs-bar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" role="tablist" aria-label="Research Divisions">
+          <!-- Populated via JS -->
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="mt-4 pt-4 border-t border-amber-500/25 flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input
+              id="archive-search"
+              type="search"
+              oninput="renderArticles()"
+              placeholder="Filter subsections by keyword, doctrine, periodical code, or operational note..."
+              class="w-full rounded-xl bg-black/65 border border-amber-500/35 px-4 py-2.5 text-sm text-amber-100 placeholder-amber-200/35 focus:outline-none focus:border-amber-300"
+            />
+          </div>
+          <button
+            type="button"
+            onclick="clearSearch()"
+            class="px-4 py-2.5 rounded-xl text-xs font-display tracking-[0.16em] uppercase border border-amber-500/40 text-amber-200 hover:bg-amber-500/15 transition cursor-pointer"
+          >
+            Reset Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Subsections Grid -->
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Article Reader Modal -->
+  <div
+    id="article-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="gold-embossed-panel rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-5 border-b border-amber-500/30 flex items-start justify-between gap-4">
+        <div>
+          <div id="modal-meta" class="text-[11px] font-display tracking-[0.22em] uppercase text-amber-400"></div>
+          <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold gold-text mt-1"></h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeArticleModal()"
+          class="shrink-0 rounded-lg border border-amber-400/50 px-3 py-1.5 text-xs font-display uppercase tracking-wider text-amber-200 hover:bg-amber-500/20 cursor-pointer"
+        >
+          Close
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto space-y-4 text-sm sm:text-base leading-relaxed text-amber-100/90 font-editorial"></div>
+      <div class="px-6 py-4 border-t border-amber-500/25 bg-black/50 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200/75">
+        <span id="modal-periodical" class="font-display tracking-wider uppercase"></span>
+        <span>UNSOI Archive &bull; Whitefield</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer & Fictional/Conceptual Disclaimer -->
+  <footer class="border-t border-amber-500/30 bg-black/85 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-4 text-center">
+      <div class="gold-rule mb-4"></div>
+      <p class="font-display text-xs sm:text-sm tracking-[0.22em] uppercase gold-text">
+        United Nations Security Operations Institute &bull; Whitefield
+      </p>
+      <p class="text-xs text-amber-200/75 max-w-4xl mx-auto leading-relaxed">
+        <strong>Disclaimer:</strong> This website represents a fictional, conceptual institutional archive created for design, editorial, and structural demonstration purposes. It is not an official organ, subsidiary, or operational command of the United Nations, and the authentication console is a simulated interface.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Institutional research divisions and generator for 15+ extensive subsections
+     * per division (90+ articles total). Author names are intentionally omitted.
+     */
+    const DIVISIONS = [
+      {
+        id: 'war-tactics',
+        title: 'War & Tactics of Warfare',
+        shortLabel: '01. War & Tactics',
+        code: 'DOC-WT',
+        topics: [
+          'Combined Arms Synchronization in Contested Littorals',
+          'Multi-Domain Command Post Survivability',
+          'Urban Corridor Breaching & Fire-Maneuver Integration',
+          'Electronic Spectrum Denial & Counter-Telemetry',
+          'Logistics Resilience Under Precision Interdiction',
+          'Artillery Counter-Battery & Sensor-to-Shooter Loops',
+          'Armored Reconnoiter & Screening Doctrines',
+          'Subterranean Fortification Clearance Protocols',
+          'Airspace Deconfliction in High-Density Theatres',
+          'Decoy Signatures, Deception & Camouflage Matrices',
+          'Night-Vision & Thermal Signature Mitigation',
+          'Riverine Crossing & Pontoon Bridgehead Defense',
+          'Dispersed Sustainment & Autonomous Resupply',
+          'Defensive Depth, Minefields & Obstacle Belts',
+          'Post-Engagement Consolidation & Battle Damage Assessment',
+          'Expeditionary Force Projection & Sealift Sequencing'
+        ]
+      },
+      {
+        id: 'law-enforcement',
+        title: 'Law Enforcement',
+        shortLabel: '02. Law Enforcement',
+        code: 'DOC-LE',
+        topics: [
+          'Cross-Border Warrant Execution & Jurisdictional Comity',
+          'Forensic Chain-of-Custody in High-Volume Investigations',
+          'Financial Intelligence & Asset Forfeiture Architecture',
+          'Critical Infrastructure Perimeter & Crisis Policing',
+          'Witness Protection & Evidentiary Security Frameworks',
+          'Maritime Port Inspection & Container Anomaly Screening',
+          'Digital Ledger Tracing & Cryptographic Seizure',
+          'Public Order Containment & De-Escalation Standards',
+          'Customs Valuation Audits & Trade Fraud Detection',
+          'Interpol-Style Red Notice Verification Workflows',
+          'Ballistics Correlation & Munitions Provenance',
+          'Corridor Surveillance & Automated Plate Analytics',
+          'Municipal-Federal Task Force Command Integration',
+          'Emergency Evidence Preservation During Civil Unrest',
+          'Extradition Dossier Standards & Treaty Compliance'
+        ]
+      },
+      {
+        id: 'anti-drugs',
+        title: 'Anti-Drugs Warfare',
+        shortLabel: '03. Anti-Drugs Warfare',
+        code: 'DOC-AD',
+        topics: [
+          'Precursor Chemical Diversion & Supply-Chain Mapping',
+          'Narco-Submersible Detection & Offshore Interdiction',
+          'Clandestine Laboratory Dismantling & HazMat Containment',
+          'Airstrip Denial & Radar Corridor Monitoring',
+          'Hawala & Informal Value Transfer Disruption',
+          'Synthetic Opioid Synthesis Tracking & Lab Forensics',
+          'Agricultural Substitution & Alternative Livelihood Audits',
+          'Cartel Communications Interception & Metadata Analysis',
+          'Border Tunnel Acoustics & Subsurface Scanning',
+          'Postal & Courier Parcel Profiling Algorithms',
+          'Port Crane Telemetry & Manifest Cross-Matching',
+          'Joint Task Force Maritime Boarding Procedures',
+          'Money-Laundering Shell Network Deconstruction',
+          'Cross-Theatre Intelligence Sharing for Crop Cycles',
+          'Post-Seizure Incineration & Environmental Controls'
+        ]
+      },
+      {
+        id: 'anti-human-trafficking',
+        title: 'Anti-Human Trafficking Warfare',
+        shortLabel: '04. Anti-Human Trafficking',
+        code: 'DOC-HT',
+        topics: [
+          'Forced Labor Supply-Chain Audits in Maritime Fleets',
+          'Transit Hub Behavioral Profiling & Checkpoint Protocols',
+          'Fraudulent Recruitment Agency Licensing & Disruption',
+          'Financial Trail Mapping of Debt-Bondage Syndicates',
+          'Safe-Harbor Reception & Trauma-Informed Intake',
+          'Cross-Border Visa & Identity Document Forensics',
+          'Agricultural & Construction Exploitation Inspections',
+          'Digital Recruitment Platform Takedown Coordination',
+          'Joint Maritime-Port Rescue & Repatriation Corridors',
+          'Prosecutorial Evidence Building Without Re-Traumatization',
+          'Corrupt Official Financial Anomaly Detection',
+          'Seasonal Migration Corridor Monitoring',
+          'Corporate Tier-3 Subcontractor Compliance',
+          'Victim Identity Shielding & Witness Relocation',
+          'Regional Treaty Harmonization for Trafficking Rings'
+        ]
+      },
+      {
+        id: 'anti-child-trafficking',
+        title: 'Anti-Child Trafficking Warfare',
+        shortLabel: '05. Anti-Child Trafficking',
+        code: 'DOC-CT',
+        topics: [
+          'Rapid-Response Amber & Border Alert Synchronization',
+          'Encrypted Network Disruption & Metadata Forensics',
+          'Orphanage & Care-Facility Registry Verification',
+          'Civil Registration Fraud & Birth-Record Auditing',
+          'High-Risk Transit Corridor Interdiction Teams',
+          'Financial Blocking of Commercial Exploitation Gateways',
+          'Specialized Child-Interview & Forensic Standards',
+          'Cross-Jurisdictional Extradition of Syndicate Principals',
+          'Displaced Population Camp Protection Protocols',
+          'Airline & Rail Crew Intervention Training Metrics',
+          'Cloud Hash-Matching & Automated Takedown Pipelines',
+          'Long-Term Guardianship & Reintegration Audits',
+          'Dark-Market Escrow Deconstruction & Seizure',
+          'School-Attendance Anomaly & Truancy Intelligence',
+          'Multi-Agency Task Force Command & Control'
+        ]
+      },
+      {
+        id: 'anti-terrorism',
+        title: 'Anti-Terrorism Warfare',
+        shortLabel: '06. Anti-Terrorism Warfare',
+        code: 'DOC-AT',
+        topics: [
+          'Cell Financing Disruption & Sanctions Enforcement',
+          'CBRN Material Non-Proliferation & Sensor Grids',
+          'Hardened Target Vulnerability & Blast Mitigation',
+          'Radicalization Network Graph Analysis',
+          'Aviation & Rail Freight Security Screening',
+          'Hostage Rescue Command & Negotiation Doctrine',
+          'Dual-Use Technology Export Control Audits',
+          'Critical Grid Failover & Cyber-Physical Defense',
+          'Foreign Fighter Watchlist Synchronization',
+          'Improvised Explosive Device Component Tracing',
+          'Urban Counter-Assault & Medical Triage Integration',
+          'Maritime Chokepoint Patrol & Boarding Doctrine',
+          'Information Operations & Counter-Narrative Metrics',
+          'Post-Incident Forensics & Attribution Protocols',
+          'Coalition Intelligence Fusion Center Standards'
+        ]
+      }
+    ];
+
+    const PERIODICAL_SERIES = [
+      'Quarterly Review of Security Operations',
+      'Whitefield Monograph Series',
+      'Journal of Applied Doctrine & Interdiction',
+      'Operational Notes & Field Compendium',
+      'Strategic Command Bulletin'
+    ];
+
+    // Build complete article dataset (15-16 subsections per division, zero author names)
+    const ARTICLES_BY_DIVISION = {};
+
+    DIVISIONS.forEach((div, dIdx) => {
+      ARTICLES_BY_DIVISION[div.id] = div.topics.map((topic, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const code = `${div.code}-${num}`;
+        const periodical = PERIODICAL_SERIES[(dIdx + idx) % PERIODICAL_SERIES.length];
+        const year = 2024 + ((dIdx + idx) % 3);
+        const volume = `Vol. ${14 + dIdx}, Issue ${((idx % 4) + 1)}`;
+
+        const paragraphs = [
+          `Subsection ${num} examines ${topic.toLowerCase()} within the broader mandate of the ${div.title} division at the United Nations Security Operations Institute in Whitefield. Operational planners must align statutory authority, intelligence fusion, and tactical readiness before initiating multi-jurisdictional action.`,
+          `Key doctrinal requirements include verifiable chain-of-command accountability, redundant communications across contested environments, and standardized evidentiary capture. Field notes indicate that synchronization gaps between reconnaissance units, legal advisors, and interdiction elements remain the primary source of mission friction.`,
+          `Recommended institutional controls emphasize continuous red-team stress testing, automated anomaly correlation, pre-positioned sustainment caches, and strict adherence to proportionality and civilian-protection benchmarks across all phases of execution.`
+        ];
+
+        const notes = [
+          'Cross-reference Whitefield Standard Operating Annex B for interagency reporting templates.',
+          'Validate telemetry integrity and cryptographic timestamps prior to archive submission.',
+          'Reviewable by accredited command elements; no individual authorship attributed.'
+        ];
+
+        return {
+          code,
+          number: num,
+          title: topic,
+          divisionTitle: div.title,
+          periodical: `${periodical} (${volume}, ${year})`,
+          summary: `Extensive doctrinal analysis and operational notes on ${topic.toLowerCase()}, structured for command staffs and interdiction units.`,
+          paragraphs,
+          notes
+        };
+      });
+    });
+
+    let activeDivisionId = DIVISIONS[0].id;
+
+    function renderTabs() {
+      const bar = document.getElementById('tabs-bar');
+      bar.innerHTML = DIVISIONS.map((div) => {
+        const isActive = div.id === activeDivisionId;
+        const count = ARTICLES_BY_DIVISION[div.id].length;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${isActive}"
+            onclick="selectDivision('${div.id}')"
+            class="research-tab ${isActive ? 'active' : ''} rounded-xl px-4 py-3 text-left flex items-center justify-between gap-2 cursor-pointer"
+          >
+            <span class="font-display text-xs sm:text-sm font-semibold tracking-wide">${div.title}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-md bg-black/50 border border-amber-400/30 text-amber-200 shrink-0">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDivision(divisionId) {
+      activeDivisionId = divisionId;
+      switchToArchive();
+      renderTabs();
+      renderArticles();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('archive-search');
+      input.value = '';
+      renderArticles();
+    }
+
+    function renderArticles() {
+      const query = (document.getElementById('archive-search')?.value || '').trim().toLowerCase();
+      const list = ARTICLES_BY_DIVISION[activeDivisionId] || [];
+      const filtered = query
+        ? list.filter((item) =>
+            item.title.toLowerCase().includes(query) ||
+            item.code.toLowerCase().includes(query) ||
+            item.summary.toLowerCase().includes(query) ||
+            item.periodical.toLowerCase().includes(query)
+          )
+        : list;
+
+      const counter = document.getElementById('active-tab-counter');
+      counter.textContent = `${filtered.length} of ${list.length} Subsections Shown`;
+
+      const grid = document.getElementById('articles-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full gold-embossed-panel rounded-2xl p-8 text-center">
+            <p class="font-display text-base gold-text">No matching subsections found</p>
+            <p class="text-sm text-amber-200/70 mt-1">Adjust or reset your search filter to view all subsections in this division.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item, index) => `
+          <article class="gold-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 text-[11px] font-display tracking-[0.18em] uppercase text-amber-400/90 mb-2">
+                <span>${item.code}</span>
+                <span>Subsection ${item.number}</span>
+              </div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-amber-100 leading-snug">
+                ${escapeHtml(item.title)}
+              </h3>
+              <p class="font-editorial text-base text-amber-100/75 mt-2.5 leading-relaxed">
+                ${escapeHtml(item.summary)}
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-amber-500/20 flex items-center justify-between gap-3">
+              <span class="text-[11px] text-amber-200/65 truncate">${escapeHtml(item.periodical)}</span>
+              <button
+                type="button"
+                onclick="openArticleModal('${activeDivisionId}', ${index})"
+                class="shrink-0 px-3.5 py-1.5 rounded-lg text-xs font-display tracking-[0.14em] uppercase bg-amber-500/15 border border-amber-400/50 text-amber-200 hover:bg-amber-500/30 transition cursor-pointer"
+              >
+                Read Dossier
+              </button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    function openArticleModal(divisionId, filteredIndex) {
+      const query = (document.getElementById('archive-search')?.value || '').trim().toLowerCase();
+      const baseList = ARTICLES_BY_DIVISION[divisionId] || [];
+      const list = query
+        ? baseList.filter((item) =>
+            item.title.toLowerCase().includes(query) ||
+            item.code.toLowerCase().includes(query) ||
+            item.summary.toLowerCase().includes(query) ||
+            item.periodical.toLowerCase().includes(query)
+          )
+        : baseList;
+
+      const item = list[filteredIndex];
+      if (!item) return;
+
+      document.getElementById('modal-meta').textContent = `${item.divisionTitle} • ${item.code}`;
+      document.getElementById('modal-title').textContent = item.title;
+      document.getElementById('modal-periodical').textContent = item.periodical;
+
+      const notesHtml = item.notes
+        .map((n) => `<li class="text-sm text-amber-200/85">${escapeHtml(n)}</li>`)
+        .join('');
+
+      const bodyHtml =
+        item.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('') +
+        `<div class="mt-5 rounded-xl bg-black/55 border border-amber-500/30 p-4 font-sans">
+          <div class="text-xs font-display tracking-[0.2em] uppercase text-amber-300 mb-2">Operational Notes &amp; Periodical Directives</div>
+          <ul class="list-disc list-inside space-y-1.5">${notesHtml}</ul>
+        </div>`;
+
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchToConsole() {
+      document.getElementById('archive-view').classList.add('hidden');
+      document.getElementById('locked-console-view').classList.remove('hidden');
+      document.getElementById('locked-console-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchToArchive() {
+      document.getElementById('locked-console-view').classList.add('hidden');
+      document.getElementById('archive-view').classList.remove('hidden');
+    }
+
+    function handleConsoleLogin(event) {
+      event.preventDefault();
+      const operatorId = document.getElementById('operator-id').value.trim();
+      const clearance = document.getElementById('clearance-level').value;
+      const feedback = document.getElementById('console-auth-feedback');
+
+      feedback.classList.remove('hidden');
+      feedback.className =
+        'mt-6 rounded-xl border border-amber-400/60 bg-amber-500/15 px-4 py-4 text-sm text-amber-100';
+      feedback.innerHTML = `
+        <div class="font-display text-xs tracking-[0.2em] uppercase text-amber-300 font-bold">
+          Simulated Verification Complete
+        </div>
+        <p class="mt-1.5">
+          Operator <strong>${escapeHtml(operatorId)}</strong> submitted under <strong>${escapeHtml(clearance)}</strong>.
+          Because this is a standalone conceptual demonstration, live cryptographic session elevation is disabled.
+        </p>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Close modal on backdrop click or Escape key
+    document.getElementById('article-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'article-modal') closeArticleModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeArticleModal();
+    });
+
+    // Initial render
+    renderTabs();
+    renderArticles();
+  </script>
+</body>
+</html>
